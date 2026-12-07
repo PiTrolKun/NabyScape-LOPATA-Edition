@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using Lopata.Network;
 using System.Windows;
 using System.Windows.Controls;
 using Lopata.Updates;
@@ -14,7 +15,7 @@ public partial class App
 
     private void InitializeLopataUpdates()
     {
-        lopataUpdateHttp = new() { Timeout = TimeSpan.FromSeconds(30) };
+        lopataUpdateHttp = new(NetworkHttp.CreateHandler()) { Timeout = TimeSpan.FromSeconds(30) };
         var catalog = new PublishedUpdateCatalog(lopataUpdateHttp, UpdateReleaseKeys.Trusted);
         var probe = new LopataInstalledUpdateProbe();
         LopataUpdates = new(probe.Read,

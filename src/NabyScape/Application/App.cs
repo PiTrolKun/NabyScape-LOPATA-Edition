@@ -1,3 +1,4 @@
+using Lopata.Network;
 using System;
 using System.IO;
 using System.Threading;
@@ -101,8 +102,13 @@ public sealed partial class App : Application
 
         new App().Run();
     }
+    private SharedNetworkActivity? networkPublisher;
+    private NetworkMonitorPresence? networkPresence;
+
     protected override void OnStartup(StartupEventArgs e)
     {
+        networkPublisher = SharedNetworkActivity.StartPublishing();
+        networkPresence = new NetworkMonitorPresence();
         var startupClock=System.Diagnostics.Stopwatch.StartNew();
         PrivateDiagnostics.SetServiceState(DiagnosticService.Application,DiagnosticServiceState.Starting);
         base.OnStartup(e);
@@ -312,6 +318,8 @@ public sealed partial class App : Application
     { quitting=true;Shutdown(); }
     protected override void OnExit(ExitEventArgs e)
     {
+        networkPresence?.Dispose();
+        networkPublisher?.Dispose();
         StopIslandMailHub();
         StopIslandVoice();
         DisposeRuntimeRecovery();

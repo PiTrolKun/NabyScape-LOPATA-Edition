@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Net.Http;
+using Lopata.Network;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -39,7 +40,7 @@ internal sealed class WeatherSnapshot
 }
 internal sealed class WeatherService : IDisposable
 {
-    private static readonly HttpClient client=new(){Timeout=TimeSpan.FromSeconds(15),MaxResponseContentBufferSize=1024*1024};
+    private static readonly HttpClient client=new(NetworkHttp.CreateHandler()){Timeout=TimeSpan.FromSeconds(15),MaxResponseContentBufferSize=1024*1024};
     private readonly Store store;
     private readonly Func<string,CancellationToken,Task<string>> fetch;
     private readonly CancellationTokenSource shutdown=new();

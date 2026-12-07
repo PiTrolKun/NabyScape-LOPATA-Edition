@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using Lopata.Network;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -96,7 +97,7 @@ internal sealed partial class LyricsService : IDisposable
     internal event Action? Changed;
     private static string TrackKey(string title,string artist,double duration)=>title+"\n"+artist+"\n"+Math.Round(duration);
     internal LyricsService(HttpMessageHandler? handler=null,ILyricsKeys? providerKeys=null)
-    {lyricKeys=providerKeys??new LyricsKeys();client=new(handler??new HttpClientHandler{AllowAutoRedirect=false,UseCookies=false}){Timeout=TimeSpan.FromSeconds(8),MaxResponseContentBufferSize=2*1024*1024};client.DefaultRequestHeaders.UserAgent.ParseAdd("NabyScape/2.7.0 (+https://github.com/BillyNabil/nabyscape)");}
+    {lyricKeys=providerKeys??new LyricsKeys();client=new(handler??NetworkHttp.CreateHandler(new SocketsHttpHandler{AllowAutoRedirect=false,UseCookies=false})){Timeout=TimeSpan.FromSeconds(8),MaxResponseContentBufferSize=2*1024*1024};client.DefaultRequestHeaders.UserAgent.ParseAdd("NabyScape/2.7.0 (+https://github.com/BillyNabil/nabyscape)");}
     private bool networkBlocked;
     private string localIdentity = "";
     private LyricResult? localOverride;
